@@ -34,10 +34,28 @@
         "type": "github"
       }
     },
+    "oo7Src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1773464041,
+        "narHash": "sha256-VY3vqnyaYtCS97+6JhdTOoWGt3te/Ooo+FpEVhe4SHo=",
+        "owner": "codegod100",
+        "repo": "oo7",
+        "rev": "30e0035ced137697f0f8dc62422f44ad16e5e70c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "codegod100",
+        "ref": "30e0035",
+        "repo": "oo7",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "oo7Src": "oo7Src"
       }
     },
     "systems": {

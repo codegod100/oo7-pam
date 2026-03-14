@@ -4,9 +4,13 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    oo7Src = {
+      url = "github:codegod100/oo7/30e0035";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, flake-utils }:
+  outputs = { self, nixpkgs, flake-utils, oo7Src }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs { inherit system; };
@@ -16,14 +20,9 @@
           pname = "oo7-pam";
           version = "0.6.0";
 
-          src = pkgs.fetchFromGitHub {
-            owner = "linux-credentials";
-            repo = "oo7";
-            tag = "0.6.0";
-            hash = "sha256-FPt37KEap7z1ant+6VHqqFBRwwE4YV3yQrc0V/kd+Mo=";
-          };
+          src = oo7Src;
 
-          cargoHash = "sha256-79bSlSbDaOtAXsJe1suMhvhsC/LoSDMZ+G/dhTTQ4EA=";
+          cargoHash = "sha256-4mZ33LOvoifsh7MXuRZuRHjqUAuY5ChRDZPQ95IHLv0=";
           cargoBuildFlags = [ "-p" "oo7-pam" ];
           cargoTestFlags = [ "-p" "oo7-pam" ];
 
